@@ -51,6 +51,17 @@ resource "google_cloud_run_v2_service" "this" {
         }
       }
 
+      env {
+        name = "API_KEY"
+
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.api_key.secret_id
+            version = "latest"
+          }
+        }
+      }
+
       startup_probe {
         initial_delay_seconds = 5
         period_seconds        = 10
@@ -84,5 +95,6 @@ resource "google_cloud_run_v2_service" "this" {
   depends_on = [
     google_project_service.required,
     google_secret_manager_secret_iam_member.runtime_can_read_db_password,
+    google_secret_manager_secret_iam_member.runtime_can_read_api_key,
   ]
 }
