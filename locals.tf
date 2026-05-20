@@ -19,5 +19,8 @@ locals {
     "certificatemanager.googleapis.com",
     "logging.googleapis.com",
     "monitoring.googleapis.com",
+    "sqladmin.googleapis.com",
+    "redis.googleapis.com",
+    "storage.googleapis.com",
   ]
 }

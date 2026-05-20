@@ -83,3 +83,33 @@ variable "rate_limit_threshold_per_minute" {
   type        = number
   default     = 600
 }
+
+variable "gpu_trainer_count" {
+  description = "Number of always-on A100 GPU trainer VMs for the batch pipeline."
+  type        = number
+  default     = 4
+}
+
+variable "gpu_machine_type" {
+  description = "Machine type for the GPU trainer VMs."
+  type        = string
+  default     = "a2-highgpu-1g"
+}
+
+variable "db_tier" {
+  description = "Cloud SQL machine tier for the primary instance."
+  type        = string
+  default     = "db-custom-32-122880"
+}
+
+variable "db_disk_size_gb" {
+  description = "Cloud SQL SSD data disk size in GB."
+  type        = number
+  default     = 1024
+}
+
+variable "redis_memory_size_gb" {
+  description = "Memorystore for Redis capacity in GB (STANDARD_HA tier)."
+  type        = number
+  default     = 100
+}

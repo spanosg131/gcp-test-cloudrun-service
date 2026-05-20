@@ -13,6 +13,12 @@ allow_unauthenticated           = true
 blocked_country_codes           = ["KP", "IR", "CU", "SY"]
 rate_limit_threshold_per_minute = 600
 
+gpu_trainer_count    = 4
+gpu_machine_type     = "a2-highgpu-1g"
+db_tier              = "db-custom-32-122880"
+db_disk_size_gb      = 1024
+redis_memory_size_gb = 100
+
 labels = {
   env       = "prod"
   owner     = "platform"

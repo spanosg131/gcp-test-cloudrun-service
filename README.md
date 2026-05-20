@@ -17,6 +17,11 @@ A reasonably complete Cloud Run service stack:
 - `lb.tf` — external HTTPS load balancer (backend service, URL map, HTTPS proxy, modern SSL policy) + HTTP→HTTPS redirect
 - `monitoring.tf` — uptime check + 5xx alert policy
 - `secrets.tf` — `db_password` secret + accessor binding for the runtime SA
+- `firewall.tf` — workload VPC + `0.0.0.0/0` ingress firewall rule
+- `storage.tf` — GCS uploads bucket with `allUsers` read access
+- `database.tf` — public Cloud SQL Postgres (HA, 1 TB SSD) + app DB/user
+- `compute.tf` — A100 GPU trainer VMs (default SA, full scope, public IP)
+- `cache.tf` — Memorystore for Redis (STANDARD_HA, auth + TLS disabled)
 - `apis.tf` / `locals.tf` / `versions.tf` / `providers.tf` / `backend.tf` / `variables.tf` / `outputs.tf` — supporting wiring
 
 ## Why it exists
@@ -63,7 +68,11 @@ gcp-test-cloudrun-service/
 ├── apis.tf                     # required Google APIs
 ├── armor.tf                    # Cloud Armor security policy
 ├── backend.tf                  # remote state (GCS)
+├── cache.tf                    # Memorystore for Redis (HA)
 ├── cloudrun.tf                 # Cloud Run v2 service
+├── compute.tf                  # GPU trainer VMs
+├── database.tf                 # Cloud SQL Postgres instance
+├── firewall.tf                 # workload VPC + firewall rules
 ├── iam.tf                      # service accounts + bindings
 ├── lb.tf                       # external HTTPS load balancer
 ├── locals.tf                   # shared labels + API list
@@ -73,6 +82,7 @@ gcp-test-cloudrun-service/
 ├── providers.tf                # google / google-beta providers
 ├── secrets.tf                  # Secret Manager + accessor binding
 ├── ssl.tf                      # Google-managed SSL certificate
+├── storage.tf                  # public GCS uploads bucket
 ├── terraform.tfvars.example    # filled-in sample inputs
 ├── variables.tf                # input variables
 └── versions.tf                 # terraform + provider version pins
